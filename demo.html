@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Signal Desk • Adrian Choy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 'Segoe UI',system-ui,sans-serif;color:#142d42;background:#edf3f5}
+header{background:#102f43;color:white}header div,main{width:min(1050px,92%);margin:auto}header div,.row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}header div{padding:18px 0}header b{font-size:22px;letter-spacing:-.6px}header i{color:#63d6bd;font-style:normal}
+button{font:inherit;font-weight:600;padding:8px 15px;border:1px solid #bbccd4;border-radius:7px;background:white;color:#174157;cursor:pointer}
+button:hover{border-color:#08776b}button:focus-visible{outline:3px solid #dd9224;outline-offset:2px}
+main{padding:30px 0}h1{font-size:clamp(26px,4vw,37px);letter-spacing:-.9px;line-height:1.2;margin:10px 0}h2{font-size:21px;line-height:1.35;margin:0 0 10px}
+p{margin:0 0 12px}small,footer{color:#485f6b}small{font-weight:650;letter-spacing:.04em}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:23px 0 12px}nav [aria-pressed=true]{background:#0b605d;color:white;border-color:#0b605d}
+.grid{display:grid;grid-template-columns:1.07fr 1fr;gap:14px}article,section{background:white;border-radius:12px;border:1px solid #d4e0e4;padding:22px}
+article:nth-child(2){border-top:4px solid #0e8478}dl{margin:0}dt{font-size:14px;color:#466172;margin-top:10px}dd{margin:0;font-weight:600}
+strong{color:#97531a}#ask{padding:12px;background:#f0f6f6;color:#194551;border-radius:6px;margin-bottom:0}
+section{margin-top:14px}section b{font-size:19px;color:#056c63}.bar{display:grid;grid-template-columns:64px auto 104px;align-items:center;gap:12px;margin:8px 0}
+.bar div{background:#e4edee;border-radius:3px;overflow:hidden}.bar i{display:block;background:#0e8176;height:13px}.bar:first-of-type i{background:#587388}.bar span{text-align:right;font-variant-numeric:tabular-nums}
+footer{padding-top:14px;font-size:14px}#lang{background:transparent;color:white}#kicker{color:#076c62}#why{margin-top:7px}
+@media(max-width:690px){.grid{grid-template-columns:1fr}article,section{padding:16px}nav button{flex:auto;font-size:14px;padding:8px}.bar{grid-template-columns:48px auto 94px;gap:7px;font-size:14px}main{padding:20px 0}}
+</style></head>
+<body><header><div><b><i>▥</i> Signal Desk</b><button id="lang">繁體中文</button></div></header>
+<main><small id="kicker"></small><h1 id="heading"></h1><p id="intro"></p>
+<nav id="cases" aria-label="Cases / 案例"></nav>
+<div class="grid" aria-live="polite"><article><h2 id="asset"></h2><dl id="evidence"></dl></article>
+<article><small id="label"></small><h2 id="decision"></h2><strong id="tag"></strong><p id="why"></p><p id="ask"></p></article></div>
+<section><div class="row"><h2 id="benchmark"></h2><b>15.1% → 72.2%</b></div>
+<div class="bar">1.3.1<div><i style="width:15.1%"></i></div><span>59 / 392</span></div>
+<div class="bar">1.3.2<div><i style="width:72.2%"></i></div><span>283 / 392</span></div>
+<small id="note"></small></section>
+<footer class="row"><span>© Adrian Choy · @adrianckc</span><span id="footer"></span></footer></main>
+<script>
+'use strict';
+const en={
+ kicker:'OFFLINE DEMO   /   FICTIONAL INVENTORY',heading:'Which case needs a decision first?',
+ intro:'Compare three records for the same advisory. Only the evidence changes.',
+ names:['01   Known build','02   Missing build','03   Patch claim'],
+ fields:['Inventory','Supplier notice','Supporting evidence'],label:'ANALYST REVIEW',
+ asset:'Harbour Notes • Demo desktop',notice:'Fictional notice HN-04 covers desktop build 2.4.1.',
+ rows:[
+ ['Desktop 2.4.1','An installation record confirms the build.','Prioritise a patch review','Build matches','The inventory and notice agree. The record alone cannot establish exploitation.','Ask the owner to schedule the update and verify the installed build afterwards.'],
+ ['Desktop 2.4, build unknown','The inventory lists only the release family.','Request the exact build','Insufficient evidence','The release label covers multiple builds. This record cannot establish applicability.','Keep the case open and ask the owner for a dated installation record.'],
+ ['Desktop 2.4.1','An operator reports a backported fix.','Verify the patch claim','Conflicting evidence','A fix can retain the original version label. The older inventory does not resolve the discrepancy.','Request the supplier’s patch record and local installation evidence before closing.']],
+ benchmark:'Hong Kong bulletin coverage',note:'Separate benchmark • HKCERT and GovCERT.HK, 26 Dec 2026. Counts notices with at least one comparable product range. 109 still need review.',
+ footer:'Illustrative decisions only • No live data or system changes'};
+const zh={
+ kicker:'離線示範   /   虛構資產',heading:'邊宗個案應該優先跟進？',
+ intro:'同一份公告，三份不同的資產紀錄。切換案例，看看證據怎樣影響決定。',
+ names:['01   已知版本','02   缺少版本','03   聲稱已修補'],fields:['資產紀錄','供應商公告','佐證'],label:'分析員覆核',
+ asset:'Harbour Notes • 示範桌面版',notice:'虛構公告 HN-04 涵蓋桌面版 2.4.1。',
+ rows:[
+ ['桌面版 2.4.1','安裝紀錄已確認版本。','優先安排修補評估','版本吻合','資產紀錄與公告一致。單憑版本無法判斷是否曾受攻擊。','請負責人安排更新，完成後再核實安裝版本。'],
+ ['桌面版 2.4，詳細版本不明','清單只列出發行系列。','索取完整版本號','證據不足','同系列包含多個版本，目前未能確定是否受影響。','保留個案，請負責人提供附日期的安裝紀錄。'],
+ ['桌面版 2.4.1','管理員表示已套用反向移植修補。','查證修補紀錄','證據有分歧','供應商有機會保留原有版本號。舊資產紀錄不足以證明修補狀態。','結案前先核對供應商修補文件及本機安裝證據。']],
+ benchmark:'香港保安公告版本覆蓋率',note:'獨立基準測試 • 2026 年 12 月 26 日，HKCERT 及 GovCERT.HK。每份計入的公告至少有一個產品可比較版本範圍，另有 109 份仍需覆核。',
+ footer:'示範判斷 • 不連接實際系統或執行變更'};
+const by=id=>document.getElementById(id);
+let lang=en, current=0;
+function render(){
+ document.documentElement.lang=lang===en?'en':'zh-HK';
+ by('lang').textContent=lang===en?'繁體中文':'English';
+ for(const id of ['kicker','heading','intro','asset','label','benchmark','note','footer'])by(id).textContent=lang[id];
+ Array.from(by('cases').children).forEach((button,i)=>{
+  button.textContent=lang.names[i];button.setAttribute('aria-pressed',String(i===current));
+ });
+ const row=lang.rows[current];
+ by('evidence').replaceChildren();
+ [row[0],lang.notice,row[1]].forEach((value,i)=>{
+  const dt=document.createElement('dt'),dd=document.createElement('dd');
+  dt.textContent=lang.fields[i];dd.textContent=value;by('evidence').append(dt,dd);
+ });
+ ['decision','tag','why','ask'].forEach((id,i)=>by(id).textContent=row[i+2]);
+}
+en.names.forEach((_,i)=>{const b=document.createElement('button');b.onclick=()=>{current=i;render()};by('cases').append(b)});
+by('lang').onclick=()=>{lang=lang===en?zh:en;render()};
+render();
+</script></body></html>
