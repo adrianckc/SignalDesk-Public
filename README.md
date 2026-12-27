@@ -3,7 +3,7 @@
 
 **The advisory names version 2.4.1. Your inventory only says 2.4. Would you patch?** Try the same fictional advisory with three different inventory records. Signal Desk shows what to verify before recommending a patch or closing the case.
 
-**Public edition** — This repository contains a bilingual offline demo, a historical benchmark and six recount tests. **The full v1.4.5 application is private.** The ZIP contains no live feeds, inventory importer or installer.
+**Public edition** — This repository contains a bilingual offline demo, a historical benchmark and six recount tests. **The full v1.4.6 application is private.** The ZIP contains no live feeds, inventory importer or installer.
 
 **[Download the offline demo](https://github.com/adrianckc/SignalDesk-Public/archive/refs/heads/main.zip)** · Extract the ZIP and open `demo.html` in your browser. No account, packages or network access required after download. Switch between English and Traditional Chinese.
 
@@ -17,22 +17,26 @@
 
 The demo uses scripted examples. It cannot assess your devices or apply patches.
 
-## Private application · v1.4.5
+## Private application · v1.4.6
 
 I built the full application with Python, FastAPI and SQLite. It runs locally and leaves decisions with the analyst.
 
 - **Early warning.** Seven RSS news feeds complement 16 existing sources. Compare a headline with vendor notices and CVE records to spot conflicting claims or missing evidence.
 - **Management News Check.** Look up a headline, CVE or supported article link. Review and export an editable reply in English or Traditional Chinese. The tool never sends it.
 - **Inventory review.** Compare authorised software records with version ranges and check the evidence for a reported fix. Eight modules cover certificates, software lifecycle, IP and DNS, network devices, internet exposure, Wi-Fi, SBOMs and compliance.
-- **CVE sync reliability.** I fixed a gap that could skip intermediate updates between syncs. In a replay of 91 batches across two days, the tool recovered nine CVE IDs missing from the latest batch.
+- **NVD page checks.** Signal Desk compares record counts and page boundaries as it reads the National Vulnerability Database (NVD). It checks for duplicate IDs and retries inconsistent downloads. If the data still disagree, the last verified records and sync position stay intact.
 
 ### Local validation · 27 December 2026
 
-Starting with an empty database, the Windows build synced **23 of 23 sources** and indexed **137,330 distinct CVEs**. It passed **242 automated tests**. The count describes public vulnerability records. Confirming exposure requires evidence from the affected environment.
+Starting with an empty database, the Windows build synced **23 of 23 sources** and indexed **137,401 distinct CVEs**. It passed **251 automated tests**. The count describes public vulnerability records. Confirming exposure requires evidence from the affected environment.
+
+**How did I check for gaps?** I fetched NVD records for the same 90-day modification window twice, using page sizes of 2,000 and 1,997 to shift the boundaries. Both reads returned 57 pages with the same **112,342 distinct CVE IDs** in the same order, identical modification times and no unexpected duplicates. This count covers only the NVD window.
+
+The upstream total stayed stable during the live check. All **11 separate simulations** passed, including changes to the total, duplicate records across pages and resuming an interrupted download.
 
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/adrianckc/SignalDesk-Public/main/docs/v1.4.5-validation-mobile.png">
-  <img src="docs/v1.4.5-validation.png" width="640" alt="Adrian Choy · Private v1.4.5 local results, 23 sources, 242 tests and 137,330 distinct CVEs">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/adrianckc/SignalDesk-Public/main/docs/v1.4.6-validation-mobile.png">
+  <img src="docs/v1.4.6-validation.png" width="640" alt="Adrian Choy · Private v1.4.6 local results, 23 sources, 251 tests and 137,401 distinct CVEs">
 </picture>
 
 The six public tests below check the earlier bulletin counts. The private test suite is separate.
