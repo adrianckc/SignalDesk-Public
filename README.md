@@ -1,21 +1,43 @@
 # Signal Desk
 [香港繁體中文](README.zh-HK.md) · [Adrian Choy](https://github.com/adrianckc) · [SOC Investigation Portfolio](https://github.com/adrianckc/SOC-Investigation-Portfolio)
 
-**How do you prioritise a patch when the inventory gives only a release family?** I built Signal Desk to bring public security advisories and authorised software records into one local review. A matching product name can be a useful lead. An analyst still needs evidence about the installed build, platform and patches.
+**The advisory names version 2.4.1. Your inventory only says 2.4. Would you patch?** Try the same fictional advisory with three different inventory records. Signal Desk shows what to verify before recommending a patch or closing the case.
+
+**Public edition** — This repository contains a bilingual offline demo, a historical benchmark and six recount tests. **The full v1.4.5 application is private.** The ZIP contains no live feeds, inventory importer or installer.
 
 **[Download the offline demo](https://github.com/adrianckc/SignalDesk-Public/archive/refs/heads/main.zip)** · Extract the ZIP and open `demo.html` in your browser. No account, packages or network access required after download. Switch between English and Traditional Chinese.
 
 ![Watermarked offline demonstration of a missing build](docs/demo-en.png)
 
-## One notice, three decisions
+## Public demo · One notice, three decisions
 
 1. **Known build.** The inventory matches the fictional supplier notice. Ask the owner to plan an update and verify the result.
 2. **Missing build.** A release family alone is ambiguous. Request the exact build before classifying the record.
 3. **Patch claim.** A reported backport may preserve the version number. Seek independent installation evidence before closing the case.
 
-These three examples are scripted with fictional data. They do not process real assets. The full private application uses Python, FastAPI and SQLite to collect public intelligence from 16 sources, compare local inventory and prepare bilingual reports for human review. No automatic remediation. No evidence of enterprise deployment is claimed.
+The demo uses scripted examples. It cannot assess your devices or apply patches.
 
-## What improved between versions?
+## Private application · v1.4.5
+
+I built the full application with Python, FastAPI and SQLite. It runs locally and leaves decisions with the analyst.
+
+- **Early warning.** Seven RSS news feeds complement 16 existing sources. Compare a headline with vendor notices and CVE records to spot conflicting claims or missing evidence.
+- **Management News Check.** Look up a headline, CVE or supported article link. Review and export an editable reply in English or Traditional Chinese. The tool never sends it.
+- **Inventory review.** Compare authorised software records with version ranges and check the evidence for a reported fix. Eight modules cover certificates, software lifecycle, IP and DNS, network devices, internet exposure, Wi-Fi, SBOMs and compliance.
+- **CVE sync reliability.** I fixed a gap that could skip intermediate updates between syncs. In a replay of 91 batches across two days, the tool recovered nine CVE IDs missing from the latest batch.
+
+### Local validation · 27 December 2026
+
+Starting with an empty database, the Windows build synced **23 of 23 sources** and indexed **137,330 distinct CVEs**. It passed **242 automated tests**. The count describes public vulnerability records. Confirming exposure requires evidence from the affected environment.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/adrianckc/SignalDesk-Public/main/docs/v1.4.5-validation-mobile.png">
+  <img src="docs/v1.4.5-validation.png" width="640" alt="Adrian Choy · Private v1.4.5 local results, 23 sources, 242 tests and 137,330 distinct CVEs">
+</picture>
+
+The six public tests below check the earlier bulletin counts. The private test suite is separate.
+
+## Historical benchmark · v1.3.1 versus v1.3.2
 
 I compared the same 392 Hong Kong bulletins on 26 December 2026. The later version recognised more product sections, platform-specific builds and release branches.
 
@@ -38,6 +60,8 @@ python -m unittest discover -s tests -v
 
 [Method and limitations](docs/method.md) · [Paired observations](observations.csv) · [Security and scope](SECURITY.md)
 
-The private v1.3.2 source package passed 108 automated tests locally on Windows. This public edition includes a standalone demonstration and six independent recount tests. The source connectors, matching engine, live data store, installers and internal test materials remain private.
+## Use and licensing
+
+The source connectors, matching engine, live data store, installers and internal test materials remain private. The public edition is for portfolio review. No software licence is granted. [Contact Adrian Choy](https://github.com/adrianckc) about licensing or commercial use.
 
 © 2026 Adrian Choy. All rights reserved. [Use and attribution](NOTICE.md).
